@@ -1,5 +1,5 @@
-import nodemailer from 'nodemailer';
-import { errors } from 'pg-promise';
+import type { SendMailOptions } from 'nodemailer';
+import pg from 'pg-promise';
 import url, { URL } from 'url';
 
 import db from '../../db';
@@ -8,8 +8,10 @@ import { validatePassword } from '../validation';
 import { transporter } from './email';
 import * as userService from './user';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
+
+// pg-promise is a CommonJS module, so named imports are not available in the Vite dev server
+const { errors } = pg;
 
 
 /**
@@ -46,7 +48,7 @@ class TokenVerificationError extends Error {
     }
 }
 
-function getPasswordResetEmail(email: string, token: string, siteOrigin: string): nodemailer.SendMailOptions {
+function getPasswordResetEmail(email: string, token: string, siteOrigin: string): SendMailOptions {
     const linkUrl = new URL(siteOrigin);
     linkUrl.pathname = '/password-reset.html';
     linkUrl.search = `?token=${token}`;

@@ -95,106 +95,11 @@ interface DisplayPreferencesContextState {
     showLayerSelectionSwitchOnClick: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-const stub = (): never => {
-    throw new Error('DisplayPreferencesProvider not set up');
-};
-
-export const DisplayPreferencesContext = createContext<DisplayPreferencesContextState>({
-    showOverlayList: stub,
-    resetLayersAndHideTheirList: stub,
-
-    vista: undefined,
-    vistaSwitch: stub,
-    vistaSwitchOnClick: undefined,
-
-    flood: undefined,
-    floodSwitch: stub,
-    floodSwitchOnClick: undefined,
-
-    creative: undefined,
-    creativeSwitch: stub,
-    creativeSwitchOnClick: undefined,
-
-    housing: undefined,
-    housingSwitch: stub,
-    housingSwitchOnClick: undefined,
-
-    conservation: undefined,
-    conservationSwitch: stub,
-    conservationSwitchOnClick: undefined,
-
-    worldHeritageSites: undefined,
-    worldHeritageSitesSwitch: stub,
-    worldHeritageSitesSwitchOnClick: undefined,
-
-    parcel: undefined,
-    parcelSwitch: stub,
-    parcelSwitchOnClick: undefined,
-
-    borough: undefined,
-    boroughSwitch: stub,
-    boroughSwitchOnClick: undefined,
-
-    historicData: undefined,
-    historicDataSwitch: stub,
-    historicDataSwitchOnClick: undefined,
-
-    historicMap: undefined,
-    historicMapSwitch: stub,
-    historicMapSwitchOnClick: undefined,
-
-    historicMapLeicestershire: undefined,
-    historicMapLeicestershireSwitch: stub,
-    historicMapLeicestershireSwitchOnClick: undefined,
-
-    aerialPhotosMap: undefined,
-    aerialPhotosMapSwitch: stub,
-    aerialPhotosMapSwitchOnClick: undefined,
-
-    historicalFootprints: undefined,
-    historicalFootprintsSwitch: stub,
-    historicalFootprintsSwitchOnClick: undefined,
-
-    historicalMapAndFootprintsWithoutFill: undefined,
-    historicalMapAndFootprintsWithoutFillSwitch: stub,
-    historicalMapAndFootprintsWithoutFillSwitchOnClick: undefined,
-
-    regions: undefined,
-    regionsSwitch: stub,
-    regionsSwitchOnClick: undefined,
-
-    ceremonialCounties: undefined,
-    ceremonialCountiesSwitch: stub,
-    ceremonialCountiesSwitchOnClick: undefined,
-
-    greenbelt: undefined,
-    greenbeltSwitch: stub,
-    greenbeltSwitchOnClick: undefined,
-    
-    motorways: undefined,
-    motorwaysSwitch: stub,
-    motorwaysSwitchOnClick: undefined,
-    
-    openStreetMap: undefined,
-    openStreetMapSwitch: stub,
-    openStreetMapSwitchOnClick: undefined,
-
-    editableBuildings: undefined,
-    editableBuildingsSwitch: stub,
-    editableBuildingsSwitchOnClick: undefined,
-
-    darkLightTheme: undefined,
-    darkLightThemeSwitch: stub,
-    darkLightThemeSwitchOnClick: undefined,
-
-    showLayerSelection: undefined,
-    showLayerSelectionSwitch: stub,
-    showLayerSelectionSwitchOnClick: undefined,
-});
+export const DisplayPreferencesContext = createContext<DisplayPreferencesContextState | undefined>(undefined);
 
 const noop = () => {};
 
-export const DisplayPreferencesProvider: React.FC<{}> = ({children}) => {
+export const DisplayPreferencesProvider: React.FC<{ children?: React.ReactNode }> = ({children}) => {
     const defaultVista = 'disabled'
     const defaultFlood = 'disabled'
     const defaultCreative = 'disabled'
@@ -799,5 +704,9 @@ export const DisplayPreferencesProvider: React.FC<{}> = ({children}) => {
 };
 
 export const useDisplayPreferences = (): DisplayPreferencesContextState => {
-    return useContext(DisplayPreferencesContext);
+    const context = useContext(DisplayPreferencesContext);
+    if (context === undefined) {
+        throw new Error('DisplayPreferencesProvider not set up');
+    }
+    return context;
 };

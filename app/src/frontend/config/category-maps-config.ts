@@ -24,25 +24,45 @@ export interface CategoryMapDefinition {
 export const defaultMapCategory = Category.AgeHistory;
 
 export const ageLegend = [
-    { color: '#fff9b8', text: '>2020' },
+    { color: '#fff9b8', text: '>2019' },
     { color: '#fae269', text: '2000-2019' },
     { color: '#fbaf27', text: '1980-1999' },
     { color: '#e6711d', text: '1960-1979' },
     { color: '#cc1212', text: '1940-1959' },
     { color: '#8f0303', text: '1920-1939' },
-    { color: '#8f5385', text: '1900-1919' },
-    { color: '#c3e1eb', text: '1880-1899' },
-    { color: '#6a9dba', text: '1860-1879' },
-    { color: '#3b74a3', text: '1840-1859' },
-    { color: '#95ded8', text: '1820-1839' },
-    { color: '#68aba5', text: '1800-1819' },
-    { color: '#acc98f', text: '1750-1799' },
-    { color: '#6d8a51', text: '1700-1749' },
-    { color: '#d0c291', text: '<1700' },
+    { color: '#d400b1', text: '1900-1919' },
+    { color: '#fe4ce9', text: '1880-1899' },
+    { color: '#f47ae6', text: '1860-1879' },
+    { color: '#f4c3ee', text: '1840-1859' },
+    { color: '#affe10', text: '1820-1839' },
+    { color: '#73fe10', text: '1800-1819' },
+    { color: '#54da00', text: '1750-1799' },
+    { color: '#4cb40b', text: '1700-1749' },
+    { color: '#40ded1', text: '<1700' },
 ]
 
 export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = {
     [Category.AgeHistory]: [
+        {
+            mapStyle: 'typology_style_period',
+            legend: {
+                disclaimer: 'This shows data automatically derived from our "Age (Amalgamated methods)" map, and grouped into historical periods. Contributors can also directly choose an historical period to represent the age of a given building if the exact date is not known.',
+                title: 'Historical Period',
+                elements: [
+                    { color: '#fae269', text: '2000-2025 (Early C21)' },
+                    { color: '#fbaf27', text: '1980-1999 (Late C20)' },
+                    { color: '#cc1212', text: '1946-1979 (Post war)' },
+                    { color: '#8f0303', text: '1914-1945 (WWI-WWII)' },
+                    { color: '#d400b1', text: '1901-1914 (Edwardian)' },
+                    { color: '#f47ae6', text: '1837-1901 (Victorian)' },
+                    { color: '#73fe10', text: '1714-1837 (Georgian)' },
+                    { color: '#90ece5', text: '1603-1714 (Stuart)' },
+                    { color: '#40ded1', text: '1485-1603 (Tudor)' },
+                    { color: '#00b0f0', text: '410-1485 (Medieval)' },
+                    { color: '#1a01ff', text: '43AD-410 (Roman)' },
+                ]
+            }
+        },
         {
             mapStyle: 'age_amalgamated',
             legend: {
@@ -74,26 +94,6 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
                 title: 'Age (from energy certificates-EPCs)',
                 elements: ageLegend,
             },
-        },
-        {
-            mapStyle: 'typology_style_period',
-            legend: {
-                disclaimer: 'This shows data automatically derived from our "Age (Amalgamated methods)" map, and grouped into historical periods. Contributors can also directly choose an historical period to represent the age of a given building if the exact date is not known.',
-                title: 'Historical Period',
-                elements: [
-                    { color: '#fae269', text: '2000-2025 (Early C21)' },
-                    { color: '#fbaf27', text: '1980-1999 (Late C20)' },
-                    { color: '#cc1212', text: '1946-1979 (Post war)' },
-                    { color: '#8f5385', text: '1914-1945 (WWI-WWII)' },
-                    { color: '#c3e1eb', text: '1901-1914 (Edwardian)' },
-                    { color: '#6a9dba', text: '1837-1901 (Victorian)' },
-                    { color: '#acc98f', text: '1714-1837 (Georgian)' },
-                    { color: '#6d8a51', text: '1603-1714 (Stuart)' },
-                    { color: '#d0c291', text: '1485-1603 (Tudor)' },
-                    { color: '#a9a695', text: '410-1485 (Medieval)' },
-                    { color: '#dadada', text: '43AD-410 (Roman)' },
-                ]
-            }
         },
         {
             mapStyle: 'cladding_year',
@@ -148,14 +148,14 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Core material',
                 elements: [
-                    { color: "#b5a859", text: "Wood" },
-                    { color: "#ffffe3", text: "Stone" },
-                    { color: "#f5d96b", text: "Brick" },
-                    { color: "#beffe8", text: "Steel" },
-                    { color: "#fca89d", text: "Reinforced Concrete" },
-                    { color: "#8fc3a0", text: "Other Metal" },
-                    { color: "#96613b", text: "Other Natural Material" },
-                    { color: "#c48a85", text: "Other Man-Made Material" }
+                    { color: '#b5a859', text: 'Wood' },
+                    { color: '#ffffe3', text: 'Stone' },
+                    { color: '#f5d96b', text: 'Brick' },
+                    { color: '#beffe8', text: 'Steel' },
+                    { color: '#fca89d', text: 'Reinforced Concrete' },
+                    { color: '#8fc3a0', text: 'Other Metal' },
+                    { color: '#96613b', text: 'Other Natural Material' },
+                    { color: '#c48a85', text: 'Other Man-Made Material' }
                 ]
             },
         },
@@ -164,9 +164,9 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Structural system',
                 elements: [
-                    { color: "#b5a859", text: "Solid masonry walls supporting the roof" },
-                    { color: "#ffffe3", text: "A lateral load resisting structure (e.g. concrete or wooden frame)" },
-                    { color: "#f5d96b", text: "Other" },
+                    { color: '#b5a859', text: 'Solid masonry walls supporting the roof' },
+                    { color: '#ffffe3', text: 'A lateral load resisting structure (e.g. concrete or wooden frame)' },
+                    { color: '#f5d96b', text: 'Other' },
                 ]
             },
         },
@@ -175,11 +175,11 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Foundations',
                 elements: [
-                    { color: "#b5a859", text: "Shallow foundations with no lateral support" },
-                    { color: "#ffffe3", text: "Shallow foundations with lateral support" },
-                    { color: "#f5d96b", text: "Deep foundations with no lateral support" },
-                    { color: "#beffe8", text: "Deep Foundations with lateral support" },
-                    { color: "#fca89d", text: "Other" },
+                    { color: '#b5a859', text: 'Shallow foundations with no lateral support' },
+                    { color: '#ffffe3', text: 'Shallow foundations with lateral support' },
+                    { color: '#f5d96b', text: 'Deep foundations with no lateral support' },
+                    { color: '#beffe8', text: 'Deep Foundations with lateral support' },
+                    { color: '#fca89d', text: 'Other' },
                 ]
             },
         },
@@ -188,16 +188,16 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Roof shape',
                 elements: [
-                    { color: "#b5a859", text: "Flat" },
-                    { color: "#ffffe3", text: "Pitched with gable ends" },
-                    { color: "#f5d96b", text: "Pitched and hipped" },
-                    { color: "#beffe8", text: "Pitched with dormers" },
-                    { color: "#fca89d", text: "Monopitch" },
-                    { color: "#5c8970", text: "Sawtooth" },
-                    { color: "#96613b", text: "Curved" },
-                    { color: "#c48a85", text: "Complex regular" },
-                    { color: "#7bccc4", text: "Complex irregular" },
-                    { color: "#bae4bc", text: "Other" }
+                    { color: '#b5a859', text: 'Flat' },
+                    { color: '#ffffe3', text: 'Pitched with gable ends' },
+                    { color: '#f5d96b', text: 'Pitched and hipped' },
+                    { color: '#beffe8', text: 'Pitched with dormers' },
+                    { color: '#fca89d', text: 'Monopitch' },
+                    { color: '#5c8970', text: 'Sawtooth' },
+                    { color: '#96613b', text: 'Curved' },
+                    { color: '#c48a85', text: 'Complex regular' },
+                    { color: '#7bccc4', text: 'Complex irregular' },
+                    { color: '#bae4bc', text: 'Other' }
                 ]
             },
         },
@@ -206,14 +206,14 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Roof covering',
                 elements: [
-                    { color: "#b5a859", text: "Wood" },
-                    { color: "#ffffe3", text: "Stone" },
-                    { color: "#f5d96b", text: "Brick" },
-                    { color: "#beffe8", text: "Steel" },
-                    { color: "#fca89d", text: "Reinforced Concrete" },
-                    { color: "#8fc3a0", text: "Other Metal" },
-                    { color: "#96613b", text: "Other Natural Material" },
-                    { color: "#c48a85", text: "Other Man-Made Material" }
+                    { color: '#b5a859', text: 'Wood' },
+                    { color: '#ffffe3', text: 'Stone' },
+                    { color: '#f5d96b', text: 'Brick' },
+                    { color: '#beffe8', text: 'Steel' },
+                    { color: '#fca89d', text: 'Reinforced Concrete' },
+                    { color: '#8fc3a0', text: 'Other Metal' },
+                    { color: '#96613b', text: 'Other Natural Material' },
+                    { color: '#c48a85', text: 'Other Man-Made Material' }
                 ]
             },
         },
@@ -260,14 +260,14 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
                 description: 'Residential energy rating (EPC Rating)',
                 disclaimer: 'This map shows official 2025 EPC data, required for new, sold and rented buildings. Please note EPC ratings may be out-of-date, as retrofit may have occurred since certification.',
                 elements: [
-                    { color: "#007f3d", text: 'A' },
-                    { color: "#2c9f29", text: 'B' },
-                    { color: "#9dcb3c", text: 'C' },
-                    { color: "#fff200", text: 'D' },
-                    { color: "#f7af1d", text: 'E' },
-                    { color: "#ed6823", text: 'F' },
-                    { color: "#e31d23", text: 'G' },
-                    { color: "#909090", text: 'No EPC identified or non-residential.' },
+                    { color: '#007f3d', text: 'A' },
+                    { color: '#2c9f29', text: 'B' },
+                    { color: '#9dcb3c', text: 'C' },
+                    { color: '#fff200', text: 'D' },
+                    { color: '#f7af1d', text: 'E' },
+                    { color: '#ed6823', text: 'F' },
+                    { color: '#e31d23', text: 'G' },
+                    { color: '#909090', text: 'No EPC identified or non-residential.' },
                 ]
             },
         },
@@ -277,13 +277,13 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
                 title: 'Energy rating (non-residential)',
                 description: 'Non-residential energy rating (DEC Rating)',
                 elements: [
-                    { color: "#007f3d", text: 'A' },
-                    { color: "#2c9f29", text: 'B' },
-                    { color: "#9dcb3c", text: 'C' },
-                    { color: "#fff200", text: 'D' },
-                    { color: "#f7af1d", text: 'E' },
-                    { color: "#ed6823", text: 'F' },
-                    { color: "#e31d23", text: 'G' },
+                    { color: '#007f3d', text: 'A' },
+                    { color: '#2c9f29', text: 'B' },
+                    { color: '#9dcb3c', text: 'C' },
+                    { color: '#fff200', text: 'D' },
+                    { color: '#f7af1d', text: 'E' },
+                    { color: '#ed6823', text: 'F' },
+                    { color: '#e31d23', text: 'G' },
                 ]
             },
         },
@@ -626,20 +626,6 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
         }
     ],
     [Category.UrbanInfrastructure]: [
-        {
-            mapStyle: "context_walkability_index",
-            legend: {
-                title: 'Walkability Index',
-                elements: []
-            },
-        },
-        {
-            mapStyle: "context_street_width",
-            legend: {
-                title: 'Street width',
-                elements: []
-            },
-        }
     ],
     [Category.WaterGreenInfrastructure]: [
         {
@@ -705,7 +691,7 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             }
         },
         {
-        mapStyle: 'original_landuse',
+            mapStyle: 'original_landuse',
             legend: {
                 title: 'Original Land Use',
                 elements: [
