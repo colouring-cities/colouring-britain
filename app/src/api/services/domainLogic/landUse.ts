@@ -5,12 +5,10 @@ import { ArgumentError } from '../../errors/general';
 
 export interface LandUseState {
     landUseGroup: string[];
-    landUseOrder: string;
+    landUseOrder: string | null;
 }
 
-export async function updateLandUse(landUse: LandUseState, landUseUpdate: Partial<LandUseState>): Promise<LandUseState> {
-    const landUseGroupUpdate = landUseUpdate.landUseGroup;
-
+export async function updateLandUse(landUseGroupUpdate: string[]): Promise<LandUseState> {
     for(let group of landUseGroupUpdate) {
         const isGroupValid = await landUseDataAccess.isLandUseGroupAllowed(group);
         if(!isGroupValid) {

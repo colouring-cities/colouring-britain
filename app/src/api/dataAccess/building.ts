@@ -1,11 +1,14 @@
 
-import { errors, ITask } from 'pg-promise';
+import pg, { ITask } from 'pg-promise';
 import _ from 'lodash';
 
 import db from '../../db';
 import { allAttributesConfig, buildingUserAttributesConfig } from '../config/dataFields';
 import { BaseBuilding, BuildingAttributes, BuildingUserAttributes } from '../models/building';
 import { ArgumentError, DatabaseError } from '../errors/general';
+
+// pg-promise is a CommonJS module, so named imports are not available in the Vite dev server
+const { errors } = pg;
 
 export async function getBuildingData(
     buildingId: number,
@@ -93,11 +96,7 @@ export async function updateBuildingData(
             [revisionId, sets, buildingId]
         );
 
-        delete buildingRow.building_id;
-        delete buildingRow.geometry_id;
-        delete buildingRow.revision_id;
-
-        return buildingRow as BuildingAttributes;
+        return _.omit(buildingRow, ['building_id', 'geometry_id', 'revision_id']);
     } catch(error) {
         throw new DatabaseError(error);
     }
@@ -160,10 +159,7 @@ export async function updateBuildingUserData(
             [sets, buildingId, userId]
         );
 
-        delete buildingUserRow.building_id;
-        delete buildingUserRow.user_id;
-
-        return buildingUserRow;
+        return _.omit(buildingUserRow, ['building_id', 'user_id']);
     } catch(error) {
         throw new DatabaseError(error);
     }

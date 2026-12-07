@@ -15,7 +15,7 @@ export async function getLandUseGroupFromClass(classes: string[]): Promise<strin
     )).map(x => x.description);
 }
 
-export async function getLandUseOrderFromGroup(groups: string[]): Promise<string> {
+export async function getLandUseOrderFromGroup(groups: string[]): Promise<string | null> {
     if(groups.length === 0) return null;
 
     const orders = (await db.many(
@@ -34,7 +34,10 @@ export async function getLandUseOrderFromGroup(groups: string[]): Promise<string
         return orders[0];
     } else if (orders.length > 1) {
         return 'Mixed Use';
-    } else return null;
+    }
+    // unreachable as db.many already throws when no rows are returned,
+    // kept in case that behaviour changes
+    throw new Error(`No data returned from the query: no land use order for land use groups ${groups.join(', ')}`);
 }
 
 export async function isLandUseGroupAllowed(group: string): Promise<boolean> {
